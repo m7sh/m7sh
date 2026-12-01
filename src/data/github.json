@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-30T08:38:54.301Z",
+ "generatedAt": "2026-12-01T02:30:04.831Z",
  "repos": {
   "m7sh/ame": {
    "stars": 3,
@@ -367,11 +367,17 @@
   },
   "m7sh/valorant-themes": {
    "stars": 0,
-   "pushedAt": "2026-11-27T15:52:25Z",
+   "pushedAt": "2026-11-30T14:45:08Z",
    "latest": null,
    "releaseDates": [],
    "releases": [],
    "commits": [
+    {
+     "sha": "4d8ef5f",
+     "message": "Add official signature-ability intro videos for all 30 agents",
+     "at": "2026-11-30T14:42:01Z",
+     "url": "https://github.com/m7sh/valorant-themes/commit/4d8ef5f617daab62d14f5b346554f24a974eac7d"
+    },
     {
      "sha": "a0e84b1",
      "message": "Polish agent palettes, role wallpapers, shell styling, and multi-agen…",
@@ -2443,6 +2449,10 @@
   ],
   [
    "2026-11-30",
+   2
+  ],
+  [
+   "2026-12-01",
    0
   ]
  ]
