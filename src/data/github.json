@@ -1,11 +1,12 @@
 {
- "generatedAt": "2026-12-08T02:16:00.588Z",
+ "generatedAt": "2026-12-08T18:43:44.173Z",
  "repos": {
   "m7sh/ame": {
    "stars": 3,
-   "pushedAt": "2026-11-26T13:35:36Z",
-   "latest": "v2.3.1",
+   "pushedAt": "2026-12-08T17:04:19Z",
+   "latest": "v3.0.0",
    "releaseDates": [
+    "2026-12-08T17:04:47Z",
     "2026-11-26T13:35:39Z",
     "2026-11-26T13:12:05Z",
     "2026-11-25T18:49:13Z",
@@ -17,6 +18,14 @@
     "2026-09-17T08:35:41Z"
    ],
    "releases": [
+    {
+     "tag": "v3.0.0",
+     "title": "v3.0.0 — Rust Rewrite, Built-In Audio Engine & Oxide/Walzer UI",
+     "at": "2026-12-08T17:04:47Z",
+     "pre": false,
+     "url": "https://github.com/m7sh/ame/releases/tag/v3.0.0",
+     "body": "## What's New in v3.0.0\n\n### Blazing-Fast Native Rust Core (`~3 ms` Startup)\n- Rewrote `ame` in **Rust** (`ratatui` + `tokio` + `reqwest`) compiled into a stripped LTO binary (`target/release/ame`), dropping CLI startup latency to **~3 ms** (`ame --version` median `3.21ms`) while keeping launcher fallback compatibility.\n- Updated `update.sh` (`ame --update`) to automatically rebuild `target/release/ame` when `src/` or `Cargo.toml` changes.\n\n### In-Process Rust Audio Playback & DSP Engine (No `mpv` / `cava`)\n- **Zero external media daemons**: Replaced headless `mpv` IPC and external `cava` subprocesses with `AudioEngine` (`cpal` + `symphonia` + `libopus` FFI + `realfft`).\n- **Universal format support**: Decodes WebM/MKV Opus streams & cached `.webm` files via system `libopus`, and AAC/M4A/ISOMP4, MP3, Vorbis, FLAC, and PCM via `symphonia`.\n- **Progressive HTTP + Range Streaming**: Streams remote audio chunks directly into a seekable progressive memory buffer while cached files play straight from `~/.cache/ame/audio/`.\n- **Real-Time Studio DSP**:\n  - Dual-deck equal-power crossfade (`0s` gapless / `3s` / `6s`),\n  - 7-band RBJ stereo biquad EQ (`[60, 150, 400, 1000, 2500, 6000, 14000]` Hz) across 16 presets with automatic headroom preamp and soft limiter,\n  - Instant `0.75×..2.0×` speed resampling, YouTube loudness normalization, and `-42 dBFS` RMS skip-silence detection,\n  - Live 32-band `realfft` spectrum analysis driving the TUI visualizers at 30 fps.\n\n### Oxide 26 (CBRPNKD) & Walzer Studio UI Overhaul\n- **Clean defaults & streamlined Player Bar**: Lyrics panel now stays **"
+    },
     {
      "tag": "v2.3.1",
      "title": "v2.3.1 — High-Res Album Artwork & Crisp Terminal Rendering",
@@ -92,6 +101,12 @@
    ],
    "commits": [
     {
+     "sha": "b329caa",
+     "message": "feat: release v3.0.0 with Rust rewrite, built-in audio engine & Oxide…",
+     "at": "2026-12-08T17:03:32Z",
+     "url": "https://github.com/m7sh/ame/commit/b329caa5498551ae3d63901430a5903f7e6d9279"
+    },
+    {
      "sha": "2292c61",
      "message": "feat: release v2.3.1 with high-res album artwork and crisp terminal r…",
      "at": "2026-11-26T13:35:35Z",
@@ -132,12 +147,6 @@
      "message": "Merge pull request #5 from m7sh/dev",
      "at": "2026-09-26T10:57:14Z",
      "url": "https://github.com/m7sh/ame/commit/55813ce81b94a25995c8165d6865073190e042a7"
-    },
-    {
-     "sha": "e009e03",
-     "message": "refactor: remove mood section and unused categories logic",
-     "at": "2026-09-26T10:54:27Z",
-     "url": "https://github.com/m7sh/ame/commit/e009e0362916f8d222464671f590ff9fe49003d0"
     }
    ]
   },
@@ -2453,7 +2462,7 @@
   ],
   [
    "2026-12-08",
-   0
+   2
   ]
  ]
 }
