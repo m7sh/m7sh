@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-07T08:30:23.933Z",
+ "generatedAt": "2026-12-08T02:16:00.588Z",
  "repos": {
   "m7sh/ame": {
    "stars": 3,
@@ -411,7 +411,7 @@
    ]
   },
   "m7sh/matugen-theme": {
-   "stars": 0,
+   "stars": 1,
    "pushedAt": "2026-11-05T12:25:31Z",
    "latest": "v1.0.0",
    "releaseDates": [
@@ -930,11 +930,17 @@
   },
   "m7sh/umrah-journey": {
    "stars": 0,
-   "pushedAt": "2026-11-25T10:01:43Z",
+   "pushedAt": "2026-12-07T11:14:52Z",
    "latest": null,
    "releaseDates": [],
    "releases": [],
    "commits": [
+    {
+     "sha": "cddd6e3",
+     "message": "Rebuild as 3D first-person virtual Umrah & Hajj walkthrough with sync…",
+     "at": "2026-12-07T11:13:51Z",
+     "url": "https://github.com/m7sh/umrah-journey/commit/cddd6e32e9fc020035709cdd9d4814814e99bdee"
+    },
     {
      "sha": "0fbb780",
      "message": "Redesign UI with clean editorial layout and architectural scenes",
@@ -976,12 +982,6 @@
      "message": "Add exact Qur'anic word-by-word and ayah audio",
      "at": "2026-11-09T06:16:17Z",
      "url": "https://github.com/m7sh/umrah-journey/commit/6eb67c9fa98e278529b90c676179096c3e23f0ae"
-    },
-    {
-     "sha": "f1e550a",
-     "message": "docs: add live URLs and deployment notes",
-     "at": "2026-11-09T06:02:18Z",
-     "url": "https://github.com/m7sh/umrah-journey/commit/f1e550a86a5cbba83d269e01a3af407828ece49f"
     }
    ]
   }
@@ -2449,6 +2449,10 @@
   ],
   [
    "2026-12-07",
+   2
+  ],
+  [
+   "2026-12-08",
    0
   ]
  ]
