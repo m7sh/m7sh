@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-14T14:26:27.966Z",
+ "generatedAt": "2026-12-15T14:07:09.316Z",
  "repos": {
   "m7sh/ame": {
    "stars": 3,
@@ -152,11 +152,17 @@
   },
   "m7sh/mush.workspace": {
    "stars": 0,
-   "pushedAt": "2026-10-04T17:02:27Z",
+   "pushedAt": "2026-12-14T16:55:10Z",
    "latest": null,
    "releaseDates": [],
    "releases": [],
    "commits": [
+    {
+     "sha": "21a167f",
+     "message": "feat: add multi-monitor blocks, interactive popup, urgent/scratchpad …",
+     "at": "2026-12-14T16:54:40Z",
+     "url": "https://github.com/m7sh/mush.workspace/commit/21a167fbd46c5093f952c8055375ca9b91498488"
+    },
     {
      "sha": "0ea961f",
      "message": "Merge pull request #2 from m7sh/fix/hide-empty-workspaces",
@@ -2458,7 +2464,11 @@
   ],
   [
    "2026-12-14",
-   6
+   9
+  ],
+  [
+   "2026-12-15",
+   0
   ]
  ]
 }
