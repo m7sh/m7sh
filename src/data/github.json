@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-16T08:41:21.423Z",
+ "generatedAt": "2026-12-16T21:12:42.556Z",
  "repos": {
   "m7sh/ame": {
    "stars": 3,
-   "pushedAt": "2026-12-15T18:23:43Z",
+   "pushedAt": "2026-12-16T19:06:58Z",
    "latest": "v3.0.0",
    "releaseDates": [
     "2026-12-08T17:04:47Z",
@@ -101,6 +101,36 @@
    ],
    "commits": [
     {
+     "sha": "fb8cdad",
+     "message": "fix(ui): probe terminal DA1/Kitty TGP for crisp Sixel album art under…",
+     "at": "2026-12-16T19:06:56Z",
+     "url": "https://github.com/m7sh/ame/commit/fb8cdadb85c56103f3465e65cf7909201431e7f5"
+    },
+    {
+     "sha": "3e3ca58",
+     "message": "fix(player): decouple stream resolution from UI/audio loops on track end",
+     "at": "2026-12-16T15:27:48Z",
+     "url": "https://github.com/m7sh/ame/commit/3e3ca582cd074206d19d96f8cc9ce6c101daf9a9"
+    },
+    {
+     "sha": "889f294",
+     "message": "perf: eliminate idle FFT/TUI redraws, coalesce batch renders & reuse …",
+     "at": "2026-12-16T15:16:00Z",
+     "url": "https://github.com/m7sh/ame/commit/889f294f1941d4deab371cde5d9ed65027f2044e"
+    },
+    {
+     "sha": "8a2ef14",
+     "message": "feat(ui): add Sixel/Kitty HD album art and Tab/Shift+Tab sidebar keyb…",
+     "at": "2026-12-16T15:06:26Z",
+     "url": "https://github.com/m7sh/ame/commit/8a2ef14d1eb4516515bca46ee69d8454b646a9d1"
+    },
+    {
+     "sha": "fdb74b9",
+     "message": "refactor(ui): remove redundant Dossier player view and all lyrics fun…",
+     "at": "2026-12-16T14:52:21Z",
+     "url": "https://github.com/m7sh/ame/commit/fdb74b9a3fac13a6376201b24bd243053ab105ca"
+    },
+    {
      "sha": "6be005f",
      "message": "fix(ui): compact top tabs, align bottom transport dock & fix 1:1 Lanc…",
      "at": "2026-12-15T18:20:20Z",
@@ -117,36 +147,6 @@
      "message": "feat: release v3.0.0 with Rust rewrite, built-in audio engine & Oxide…",
      "at": "2026-12-08T17:03:32Z",
      "url": "https://github.com/m7sh/ame/commit/b329caa5498551ae3d63901430a5903f7e6d9279"
-    },
-    {
-     "sha": "2292c61",
-     "message": "feat: release v2.3.1 with high-res album artwork and crisp terminal r…",
-     "at": "2026-11-26T13:35:35Z",
-     "url": "https://github.com/m7sh/ame/commit/2292c61c7fd6602c44cb95c97db01f77835c6142"
-    },
-    {
-     "sha": "f8a627a",
-     "message": "feat: release v2.3.0 with EQ, synced lyrics, history recs, category q…",
-     "at": "2026-11-26T13:11:58Z",
-     "url": "https://github.com/m7sh/ame/commit/f8a627ae07c1c9ff8b2532f7b037d61315ed07d6"
-    },
-    {
-     "sha": "31d8f24",
-     "message": "docs: add non-hosting / public-source scraping disclaimer to README",
-     "at": "2026-11-25T18:49:07Z",
-     "url": "https://github.com/m7sh/ame/commit/31d8f245a65f0b597a52fa52e7e41cc967084d54"
-    },
-    {
-     "sha": "499ae76",
-     "message": "feat: release v2.2.0 with revamped UI, album window, lyrics, recommen…",
-     "at": "2026-11-25T18:39:54Z",
-     "url": "https://github.com/m7sh/ame/commit/499ae7625f44c989fe3a6743dfcb325b0ba3e4c9"
-    },
-    {
-     "sha": "fd1afb2",
-     "message": "Merge pull request #6 from BunnyEncoder20/feat/loop-modes",
-     "at": "2026-10-11T13:00:27Z",
-     "url": "https://github.com/m7sh/ame/commit/fd1afb26e93a7824f132ac70191bd3ec6e578233"
     }
    ]
   },
@@ -2472,7 +2472,7 @@
   ],
   [
    "2026-12-16",
-   0
+   6
   ]
  ]
 }
