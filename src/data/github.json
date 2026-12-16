@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-15T14:07:09.316Z",
+ "generatedAt": "2026-12-16T08:41:21.423Z",
  "repos": {
   "m7sh/ame": {
    "stars": 3,
-   "pushedAt": "2026-12-08T17:04:19Z",
+   "pushedAt": "2026-12-15T18:23:43Z",
    "latest": "v3.0.0",
    "releaseDates": [
     "2026-12-08T17:04:47Z",
@@ -101,6 +101,18 @@
    ],
    "commits": [
     {
+     "sha": "6be005f",
+     "message": "fix(ui): compact top tabs, align bottom transport dock & fix 1:1 Lanc…",
+     "at": "2026-12-15T18:20:20Z",
+     "url": "https://github.com/m7sh/ame/commit/6be005ffc02c249479e204e888bf903a0a1033e1"
+    },
+    {
+     "sha": "e0eecc3",
+     "message": "feat(ui): rebuild 3-pane Beatline studio TUI with live VU meters & F1…",
+     "at": "2026-12-15T18:13:38Z",
+     "url": "https://github.com/m7sh/ame/commit/e0eecc33f5352d857e51c5e29bcce9d169c75874"
+    },
+    {
      "sha": "b329caa",
      "message": "feat: release v3.0.0 with Rust rewrite, built-in audio engine & Oxide…",
      "at": "2026-12-08T17:03:32Z",
@@ -135,18 +147,6 @@
      "message": "Merge pull request #6 from BunnyEncoder20/feat/loop-modes",
      "at": "2026-10-11T13:00:27Z",
      "url": "https://github.com/m7sh/ame/commit/fd1afb26e93a7824f132ac70191bd3ec6e578233"
-    },
-    {
-     "sha": "fe1fe81",
-     "message": "feat: add playback loop modes (off / loop one / stop after one)",
-     "at": "2026-10-01T04:40:16Z",
-     "url": "https://github.com/m7sh/ame/commit/fe1fe81b704ed1d042ab60ae7276abb93941be8f"
-    },
-    {
-     "sha": "55813ce",
-     "message": "Merge pull request #5 from m7sh/dev",
-     "at": "2026-09-26T10:57:14Z",
-     "url": "https://github.com/m7sh/ame/commit/55813ce81b94a25995c8165d6865073190e042a7"
     }
    ]
   },
@@ -2468,6 +2468,10 @@
   ],
   [
    "2026-12-15",
+   3
+  ],
+  [
+   "2026-12-16",
    0
   ]
  ]
