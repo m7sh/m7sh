@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-17T13:24:04.454Z",
+ "generatedAt": "2026-12-17T22:13:51.541Z",
  "repos": {
   "m7sh/ame": {
    "stars": 3,
@@ -152,11 +152,17 @@
   },
   "m7sh/mush.workspace": {
    "stars": 0,
-   "pushedAt": "2026-12-14T16:55:10Z",
+   "pushedAt": "2026-12-17T16:03:48Z",
    "latest": null,
    "releaseDates": [],
    "releases": [],
    "commits": [
+    {
+     "sha": "befd6de",
+     "message": "fix: encode Lua string arguments in Hyprland dispatch calls",
+     "at": "2026-12-17T16:03:11Z",
+     "url": "https://github.com/m7sh/mush.workspace/commit/befd6de6322eaabd7cf88d227dbd0afe9365c922"
+    },
     {
      "sha": "21a167f",
      "message": "feat: add multi-monitor blocks, interactive popup, urgent/scratchpad …",
@@ -198,12 +204,6 @@
      "message": "Initial commit",
      "at": "2026-09-14T10:21:20Z",
      "url": "https://github.com/m7sh/mush.workspace/commit/af5eb4f5a28c4a6015efba677174482505813eb1"
-    },
-    {
-     "sha": "ae459ff",
-     "message": "Initial commit",
-     "at": "2026-09-09T08:00:46Z",
-     "url": "https://github.com/m7sh/mush.workspace/commit/ae459ffb6b313b6d5169b2a462061cb7479db76d"
     }
    ]
   },
@@ -2476,7 +2476,7 @@
   ],
   [
    "2026-12-17",
-   6
+   7
   ]
  ]
 }
