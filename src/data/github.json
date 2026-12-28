@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-28T06:54:05.841Z",
+ "generatedAt": "2026-12-28T22:39:24.372Z",
  "repos": {
   "m7sh/ame": {
    "stars": 3,
-   "pushedAt": "2026-12-16T19:06:58Z",
+   "pushedAt": "2026-12-28T12:02:28Z",
    "latest": "v3.0.0",
    "releaseDates": [
     "2026-12-08T17:04:47Z",
@@ -101,6 +101,42 @@
    ],
    "commits": [
     {
+     "sha": "048598e",
+     "message": "fix: bump version to 5.0.0 and register native Linux tray context menu",
+     "at": "2026-12-28T12:01:56Z",
+     "url": "https://github.com/m7sh/ame/commit/048598efcf72fe10fe43c5e19b2217e672f4e080"
+    },
+    {
+     "sha": "12da3e5",
+     "message": "feat: sync live Omarchy theme, finish ame rebrand, and fix download f…",
+     "at": "2026-12-28T11:56:51Z",
+     "url": "https://github.com/m7sh/ame/commit/12da3e5071aceb49901df432b88e2f5d68f27cc1"
+    },
+    {
+     "sha": "c115a00",
+     "message": "feat: replace ame with BitChord-PC Electron/React codebase (GPL-3.0)",
+     "at": "2026-12-28T11:32:01Z",
+     "url": "https://github.com/m7sh/ame/commit/c115a00a71d3e1d8247d6be49c89573d1deaca5f"
+    },
+    {
+     "sha": "3d821fc",
+     "message": "feat(ui): port BitChord-PC Liquid Glass UI, floating pill, and full-s…",
+     "at": "2026-12-28T11:14:47Z",
+     "url": "https://github.com/m7sh/ame/commit/3d821fcff48499fe25d01e49c29deacc8924cecc"
+    },
+    {
+     "sha": "e7b841b",
+     "message": "fix: resolve EOF self-deadlock freeze, offload UI disk I/O, and polis…",
+     "at": "2026-12-28T10:55:49Z",
+     "url": "https://github.com/m7sh/ame/commit/e7b841b58d3242c215eed3753ddef9c847aa0ccb"
+    },
+    {
+     "sha": "d0b258f",
+     "message": "feat: release v4.0.0 pure-Rust desktop app (eframe/egui) and playback…",
+     "at": "2026-12-28T10:32:11Z",
+     "url": "https://github.com/m7sh/ame/commit/d0b258f5a90e05812ab45a9f0d1fa99c4e6d41a4"
+    },
+    {
      "sha": "fb8cdad",
      "message": "fix(ui): probe terminal DA1/Kitty TGP for crisp Sixel album art under…",
      "at": "2026-12-16T19:06:56Z",
@@ -111,42 +147,6 @@
      "message": "fix(player): decouple stream resolution from UI/audio loops on track end",
      "at": "2026-12-16T15:27:48Z",
      "url": "https://github.com/m7sh/ame/commit/3e3ca582cd074206d19d96f8cc9ce6c101daf9a9"
-    },
-    {
-     "sha": "889f294",
-     "message": "perf: eliminate idle FFT/TUI redraws, coalesce batch renders & reuse …",
-     "at": "2026-12-16T15:16:00Z",
-     "url": "https://github.com/m7sh/ame/commit/889f294f1941d4deab371cde5d9ed65027f2044e"
-    },
-    {
-     "sha": "8a2ef14",
-     "message": "feat(ui): add Sixel/Kitty HD album art and Tab/Shift+Tab sidebar keyb…",
-     "at": "2026-12-16T15:06:26Z",
-     "url": "https://github.com/m7sh/ame/commit/8a2ef14d1eb4516515bca46ee69d8454b646a9d1"
-    },
-    {
-     "sha": "fdb74b9",
-     "message": "refactor(ui): remove redundant Dossier player view and all lyrics fun…",
-     "at": "2026-12-16T14:52:21Z",
-     "url": "https://github.com/m7sh/ame/commit/fdb74b9a3fac13a6376201b24bd243053ab105ca"
-    },
-    {
-     "sha": "6be005f",
-     "message": "fix(ui): compact top tabs, align bottom transport dock & fix 1:1 Lanc…",
-     "at": "2026-12-15T18:20:20Z",
-     "url": "https://github.com/m7sh/ame/commit/6be005ffc02c249479e204e888bf903a0a1033e1"
-    },
-    {
-     "sha": "e0eecc3",
-     "message": "feat(ui): rebuild 3-pane Beatline studio TUI with live VU meters & F1…",
-     "at": "2026-12-15T18:13:38Z",
-     "url": "https://github.com/m7sh/ame/commit/e0eecc33f5352d857e51c5e29bcce9d169c75874"
-    },
-    {
-     "sha": "b329caa",
-     "message": "feat: release v3.0.0 with Rust rewrite, built-in audio engine & Oxide…",
-     "at": "2026-12-08T17:03:32Z",
-     "url": "https://github.com/m7sh/ame/commit/b329caa5498551ae3d63901430a5903f7e6d9279"
     }
    ]
   },
@@ -2464,7 +2464,7 @@
   ],
   [
    "2026-12-28",
-   0
+   7
   ]
  ]
 }
