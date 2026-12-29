@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T07:21:28.496Z",
+ "generatedAt": "2026-12-29T20:07:22.241Z",
  "repos": {
   "m7sh/ame": {
    "stars": 3,
@@ -489,46 +489,58 @@
   },
   "m7sh/velvet-dusk-theme": {
    "stars": 0,
-   "pushedAt": "2026-09-12T16:35:18Z",
+   "pushedAt": "2026-12-29T16:31:32Z",
    "latest": null,
    "releaseDates": [],
    "releases": [],
    "commits": [
     {
-     "sha": "c51b201",
-     "message": "style: set minimal 1px window gaps and disable blur",
-     "at": "2026-09-12T16:35:16Z",
-     "url": "https://github.com/m7sh/velvet-dusk-theme/commit/c51b20151d2bf588a3ade156b8d8ca2ec8f32a06"
+     "sha": "5f9a5ca",
+     "message": "docs: add sumi-style clone-and-link install note for .lua files",
+     "at": "2026-12-29T16:31:30Z",
+     "url": "https://github.com/m7sh/velvet-dusk-theme/commit/5f9a5ca5c3c12f1ffc6fa0d13fa7a343dbc7b84b"
     },
     {
-     "sha": "7836fc2",
-     "message": "docs(vencord): update theme description",
-     "at": "2026-09-12T10:21:01Z",
-     "url": "https://github.com/m7sh/velvet-dusk-theme/commit/7836fc27f0b70186f6a496736080bfed8c39a7ae"
+     "sha": "11a4c8d",
+     "message": "chore: refresh preview.png on ASCII portrait wallpaper and current co…",
+     "at": "2026-12-29T16:27:27Z",
+     "url": "https://github.com/m7sh/velvet-dusk-theme/commit/11a4c8defab19c91d61ffb05acd567a04076534f"
     },
     {
-     "sha": "cedd199",
-     "message": "chore(theming): standardize theme assets for Omarchy 4 and THPM",
-     "at": "2026-09-12T10:08:56Z",
-     "url": "https://github.com/m7sh/velvet-dusk-theme/commit/cedd199319a3432daa488629d90c985e54856acf"
+     "sha": "728f8de",
+     "message": "style(shell): strengthen overlay scrims and lock opacity for ASCII wa…",
+     "at": "2026-12-29T16:22:29Z",
+     "url": "https://github.com/m7sh/velvet-dusk-theme/commit/728f8decd2226f3d6d409b40b8ef903f6263163a"
     },
     {
-     "sha": "6e24a9f",
-     "message": "feat(vencord): enhance theme with Base16 mappings, syntax highlightin…",
-     "at": "2026-09-12T09:22:37Z",
-     "url": "https://github.com/m7sh/velvet-dusk-theme/commit/6e24a9f98faf895894abdb5ad1017af2bb6dfe8d"
+     "sha": "86ad7a4",
+     "message": "feat: add ASCII portrait wallpaper with radial intro and drifting-typ…",
+     "at": "2026-12-29T16:14:03Z",
+     "url": "https://github.com/m7sh/velvet-dusk-theme/commit/86ad7a4febca072fba275d5c872a5b2456768102"
     },
     {
-     "sha": "9267ca0",
-     "message": "feat: add Vesktop/Vencord theme matching Velvet Dusk with dynamic fon…",
-     "at": "2026-09-12T08:21:21Z",
-     "url": "https://github.com/m7sh/velvet-dusk-theme/commit/9267ca07fb9fe480cf6352afda7b773370de2c32"
+     "sha": "7b3cbd2",
+     "message": "chore(colors): remove unused focus_red and cursor keys",
+     "at": "2026-12-29T14:15:35Z",
+     "url": "https://github.com/m7sh/velvet-dusk-theme/commit/7b3cbd2ef5fb430a44e6748460cbb08ef1051f6d"
     },
     {
-     "sha": "a79eb79",
-     "message": "feat: initial commit for Velvet Dusk theme",
-     "at": "2026-09-11T07:58:07Z",
-     "url": "https://github.com/m7sh/velvet-dusk-theme/commit/a79eb79e1651f6c0a9ac82979ec976deafa159c1"
+     "sha": "f9205cd",
+     "message": "chore: remove archway, wisteria, monolith, and crescent wallpapers an…",
+     "at": "2026-12-29T14:06:24Z",
+     "url": "https://github.com/m7sh/velvet-dusk-theme/commit/f9205cd19854cd2000f867e663276440e26ec483"
+    },
+    {
+     "sha": "b7d6997",
+     "message": "feat: add 4 original surreal Velvet Dusk wallpapers with intros and s…",
+     "at": "2026-12-29T13:41:26Z",
+     "url": "https://github.com/m7sh/velvet-dusk-theme/commit/b7d69970dd984e9b4ae179568a50297dd06b1571"
+    },
+    {
+     "sha": "4fec928",
+     "message": "chore: replace preview.png with live desktop screenshot and add MIT L…",
+     "at": "2026-12-29T13:21:42Z",
+     "url": "https://github.com/m7sh/velvet-dusk-theme/commit/4fec9285004bb953607b62e9777c61fa6b9c018a"
     }
    ]
   },
@@ -2468,7 +2480,7 @@
   ],
   [
    "2026-12-29",
-   0
+   15
   ]
  ]
 }
