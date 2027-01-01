@@ -1,152 +1,89 @@
 {
- "generatedAt": "2027-01-01T07:11:15.454Z",
+ "generatedAt": "2027-01-01T19:59:46.786Z",
  "repos": {
   "m7sh/ame": {
    "stars": 3,
-   "pushedAt": "2026-12-28T12:02:28Z",
-   "latest": "v3.0.0",
+   "pushedAt": "2027-01-01T17:19:11Z",
+   "latest": "v1.0.2",
    "releaseDates": [
-    "2026-12-08T17:04:47Z",
-    "2026-11-26T13:35:39Z",
-    "2026-11-26T13:12:05Z",
-    "2026-11-25T18:49:13Z",
-    "2026-09-26T11:02:37Z",
-    "2026-09-17T10:57:25Z",
-    "2026-09-17T09:10:47Z",
-    "2026-09-17T09:02:14Z",
-    "2026-09-17T08:56:22Z",
-    "2026-09-17T08:35:41Z"
+    "2027-01-01T09:22:13Z",
+    "2027-01-01T09:14:05Z",
+    "2027-01-01T09:06:20Z"
    ],
    "releases": [
     {
-     "tag": "v3.0.0",
-     "title": "v3.0.0 — Rust Rewrite, Built-In Audio Engine & Oxide/Walzer UI",
-     "at": "2026-12-08T17:04:47Z",
+     "tag": "v1.0.2",
+     "title": "ame v1.0.2",
+     "at": "2027-01-01T09:22:13Z",
      "pre": false,
-     "url": "https://github.com/m7sh/ame/releases/tag/v3.0.0",
-     "body": "## What's New in v3.0.0\n\n### Blazing-Fast Native Rust Core (`~3 ms` Startup)\n- Rewrote `ame` in **Rust** (`ratatui` + `tokio` + `reqwest`) compiled into a stripped LTO binary (`target/release/ame`), dropping CLI startup latency to **~3 ms** (`ame --version` median `3.21ms`) while keeping launcher fallback compatibility.\n- Updated `update.sh` (`ame --update`) to automatically rebuild `target/release/ame` when `src/` or `Cargo.toml` changes.\n\n### In-Process Rust Audio Playback & DSP Engine (No `mpv` / `cava`)\n- **Zero external media daemons**: Replaced headless `mpv` IPC and external `cava` subprocesses with `AudioEngine` (`cpal` + `symphonia` + `libopus` FFI + `realfft`).\n- **Universal format support**: Decodes WebM/MKV Opus streams & cached `.webm` files via system `libopus`, and AAC/M4A/ISOMP4, MP3, Vorbis, FLAC, and PCM via `symphonia`.\n- **Progressive HTTP + Range Streaming**: Streams remote audio chunks directly into a seekable progressive memory buffer while cached files play straight from `~/.cache/ame/audio/`.\n- **Real-Time Studio DSP**:\n  - Dual-deck equal-power crossfade (`0s` gapless / `3s` / `6s`),\n  - 7-band RBJ stereo biquad EQ (`[60, 150, 400, 1000, 2500, 6000, 14000]` Hz) across 16 presets with automatic headroom preamp and soft limiter,\n  - Instant `0.75×..2.0×` speed resampling, YouTube loudness normalization, and `-42 dBFS` RMS skip-silence detection,\n  - Live 32-band `realfft` spectrum analysis driving the TUI visualizers at 30 fps.\n\n### Oxide 26 (CBRPNKD) & Walzer Studio UI Overhaul\n- **Clean defaults & streamlined Player Bar**: Lyrics panel now stays **"
+     "url": "https://github.com/m7sh/ame/releases/tag/v1.0.2",
+     "body": "Hotfix release for in-app updates on Linux:\n\n- Detect Linux source installs (`update.sh` + `.git`) instead of downloading a `.deb` and opening the file manager\n- Run `update.sh` directly from the Software Update dialog (**Update & Restart**) with cancel support, launcher-safe `PATH` (including `mise`/pnpm shims), error reporting, and automatic relaunch\n- Install packaged Linux `.deb` updates via `pkexec apt-get install -y` and relaunch automatically when available (fallback to opening the package otherwise)"
     },
     {
-     "tag": "v2.3.1",
-     "title": "v2.3.1 — High-Res Album Artwork & Crisp Terminal Rendering",
-     "at": "2026-11-26T13:35:39Z",
+     "tag": "v1.0.1",
+     "title": "ame v1.0.1",
+     "at": "2027-01-01T09:14:05Z",
      "pre": false,
-     "url": "https://github.com/m7sh/ame/releases/tag/v2.3.1",
-     "body": "## What's New in v2.3.1\n\n### High-Resolution Album Artwork (ported from BitChord)\n- **1200px Now Playing artwork**: Upgraded artwork resolution ladder (`PLAYER_ART_PX = 1200`, `HEADER_ART_PX = 720`, `NOTIFICATION_ART_PX = 544`, `CARD_ART_PX = 480`, `ROW_ART_PX = 160`) aligned with YouTube Music's cached `SQUARE_SIZES`.\n- **Flag-preserving Google CDN URLs**: Rewrites `wN-hN` / `=sN` on `googleusercontent.com` / `ggpht.com` while preserving CDN flags.\n- **YouTube `maxresdefault` / `sddefault` upgrade & 404 fallback**: Upgrades `i.ytimg.com` / `img.youtube.com` thumbnails, strips signed `?sqp=...` query params, and falls back to `sddefault` / `hqdefault` on 404 (with per-process 404 caching).\n- **Letterbox bar trimming & largest-thumbnail selection**: Strips 4:3 YouTube black bars before square center-cropping, saves cached JPEGs at `quality=95, subsampling=0`, and selects the highest-pixel-area thumbnail from API responses.\n\n### Crisp Terminal Rendering\n- **Lanczos resampling** across Sixel, TGP (Kitty/Ghostty), and Halfcell renderers.\n- **HiDPI-aware TGP sizing** so Kitty/Ghostty receive full-resolution artwork instead of 10x20 fallback cell sizes.\n- **Adaptive Floyd-Steinberg Sixel quantization** and expanded Now Playing art stage bounds (`36x88` cells).\n\n### Verification\n- All 83 tests passing (`pytest -q`)."
-    },
-    {
-     "tag": "v2.3.0",
-     "title": "v2.3.0 — EQ, Word-Synced Lyrics, Smart Queue & UI Polish",
-     "at": "2026-11-26T13:12:05Z",
-     "pre": false,
-     "url": "https://github.com/m7sh/ame/releases/tag/v2.3.0",
-     "body": "## ame v2.3.0\n\nA major audio, discovery, lyrics, and UI polish release building on `v2.2.0` — still 100% guest-mode, terminal-native, and transparently synced to your Omarchy palette.\n\n> **Content & Source Notice:** `ame` does not host, store centrally, or redistribute any audio, artwork, or lyrics. It runs locally as an unauthenticated client fetching publicly available internet sources (`ytmusicapi` / YouTube Music InnerTube, `yt-dlp`, `LRCLIB`, etc.) with bounded on-disk caching.\n\n### New Features\n\n#### 7-Band Equalizer & Skip Silence (`equalizer.py`)\n- **16 EQ Presets (`E`)**: Built-in 7-band parametric presets with automatic headroom preamp attenuation to prevent clipping alongside YouTube `loudnessDb` normalization (`N`).\n- **Skip Silence (`M`)**: Real-time `mpv` `silenceremove` filter chain support, toggleable live during playback and persisted across sessions (`settings.py`).\n\n#### Word-Synced Lyrics, Offset & Break Markers (`lyrics.py`)\n- **Multi-Provider Race**: Queries SimpMusic, BetterLyrics, LyricsPlus, lrc.red, LRCLIB, and YouTube Music, preferring rich word/syllable-synced Enhanced LRC / TTML lines with disk caching (`v2` cache format).\n- **Live Timing Offset (`<` / `>`)**: Fine-tune lyrics sync per track and persist offsets on disk (`LyricsOffsetStore`).\n- **Instrumental Interludes**: Animated break indicators (`◉ ○ ○`) and depth-of-field lyric fade across surrounding lines.\n\n#### Personalized History Recommendations & Category Queue (`recommendations.py`, `api.py`)\n- **Skip-Aware History Ranking**: Scores recommendations using listening history recency, com"
-    },
-    {
-     "tag": "v2.2.0",
-     "title": "v2.2.0 — Album Window, Synced Lyrics, Sidebar & Playback Engine",
-     "at": "2026-11-25T18:49:13Z",
-     "pre": false,
-     "url": "https://github.com/m7sh/ame/releases/tag/v2.2.0",
-     "body": "## ame v2.2.0\n\nA major UI/UX and audio-pipeline upgrade bringing a maximized album window, synced split-pane lyrics, collapsible sidebar navigation, Explore & Library views, personalized recommendations, and low-latency InnerTube playback reliability — all still running purely locally in guest mode with zero logins.\n\n> **Content & Source Notice:** `ame` does **not** host, store centrally, or redistribute any audio, artwork, or lyrics. It acts purely as a local client scraping publicly accessible internet sources (`ytmusicapi` / YouTube Music InnerTube, `yt-dlp`, `LRCLIB`) with bounded on-disk caching.\n\n### New Features\n\n#### Album Window (`w` / `m`) & Mini Player\n- Auto-opens a full-bleed **Now Playing Album Window** on playback with high-resolution Sixel / TGP / Halfcell cover art (`artwork.py`, `foot` + Kitty + Ghostty compatible) and minimizes cleanly to the persistent mini player bar (`m` / `w` / `esc`).\n- Live **Synced Lyrics** (`L`) via **LRCLIB** with automatic YouTube Music lyrics fallback (`lyrics.py`), open by default alongside the cover art and clickable to jump playback to any line.\n- Interactive **Up Next** split panel (`O`), **NerdStats** stream telemetry (`codec`, `kbps`, `client`, `CACHE`, `gain dB`), and optional **dynamic album-art accent tinting** (`D`).\n\n#### Sidebar, Explore, Library, Stats & Settings\n- **Collapsible Navigation Sidebar (`b`)**: Shown automatically on wide terminals (`>= 94` cols) alongside a clean top bar and 1-row bottom **Graphic Equalizer** (`v`).\n- **Home (`h` / `t`)**: *For You*, *Recently Played*, *Quick Picks*, and *Charts & Mixe"
-    },
-    {
-     "tag": "v2.1.0",
-     "title": "v2.1.0 — self-updater, AI recs & animated TUI",
-     "at": "2026-09-26T11:02:37Z",
-     "pre": false,
-     "url": "https://github.com/m7sh/ame/releases/tag/v2.1.0",
-     "body": "## ame v2.1.0\n\nA major release featuring integrated self-updating, personalized AI recommendations, dynamic live trending, YouTube Music-style related queue generation, music-themed animated loaders, and streamlined navigation.\n\n### What's New\n\n#### ⚡ Built-in Self-Updater\n• **Command-Line Updates**: Update directly with `ame --update` or check for updates with `ame --update --check`.\n• **In-App Keybinding**: Press `U` anywhere in the app to trigger an in-place update.\n• **Silent Update Alerts**: Automatic non-intrusive notification toast informs you when an update is published on GitHub.\n• **Reinstall Support**: Use `ame --update --force` to repair or clean-reinstall environment dependencies.\n\n#### 🧠 AI Recommendations & Live Trending\n• **Personalized Recommendations (`r`)**: Smart recommendation engine that generates dynamic music suggestions tailored to your saved favourites and playback history.\n• **Live Trending Charts (`t`)**: Dynamically browse popular music with category cycling (`[` and `]`) across genres like *All Genres*, *Hip-Hop / Rap*, *Pop / Global Hits*, and more.\n• **Instant Refresh (`u`)**: Fetch fresh trending and recommendation tracks on demand without restarting.\n\n#### 📻 Smart Related Songs Queue\n• Playing any track from **Search (`s`)** now automatically populates the **Queue (`q`)** with a curated list of related tracks and radio songs, just like YouTube Music.\n\n#### 🌊 Animated TUI Loading & Refresh States\n• Music-themed animated loader (`AnimatedLoader`) featuring animated equalizer waveform bars (` ▃▅▆▇▆▅▃ `), bouncing progress marquee, and brail"
-    },
-    {
-     "tag": "v2.0.0",
-     "title": "v2.0.0 — ame rebrand",
-     "at": "2026-09-17T10:57:25Z",
-     "pre": false,
-     "url": "https://github.com/m7sh/ame/releases/tag/v2.0.0",
-     "body": "## ame v2.0.0\n\nRebranded from `ytmusic-tui` to **ame** (雨, \"rain\"), and removed Google\nsign-in entirely.\n\n### Rebrand\n- App, launcher and repo are now `ame`; run with `./ame`.\n- Class `AmeApp`, window title `ame`, theme CSS variables `$ame-*`.\n- Repo moved to https://github.com/m7sh/ame (old URLs redirect).\n\n### Removed\n- All Google sign-in / OAuth / library code (`auth.py`, `ui/account.py`, the\n  `g` and `6` bindings). Guest mode only — the reliable path.\n\n### UI\n- Theme-adaptive Matrix digital rain, shown only while audio is playing.\n- First-letter view shortcuts (`t r m s q`); bottom key-hint bar removed.\n- Terminal transparency retained (`ansi_default` backgrounds).\n\n### Notes\n- `cava` optional (visualizer); `mpv` + `yt-dlp` required.\n\n**Full changelog:** https://github.com/m7sh/ame/compare/v1.2.1...v2.0.0"
-    },
-    {
-     "tag": "v1.2.1",
-     "title": "v1.2.1 — no more table scrollbar frame",
-     "at": "2026-09-17T09:10:47Z",
-     "pre": false,
-     "url": "https://github.com/m7sh/ame/releases/tag/v1.2.1",
-     "body": "## ytmusic-tui v1.2.1\n\nFixes the rectangle that appeared to surround the list. It was the DataTable's\nown scrollbars, triggered by long YouTube titles making the table wider than\nthe window.\n\n### Fixed\n- **Scrollbars removed** from track/playlist tables and the moods list\n  (`overflow-x: hidden`, zero-width scrollbars). Lists stay scrollable with\n  `j`/`k`.\n- **Columns now fit the window** — the title column takes the leftover width\n  and `ARTIST`/`TIME` are capped, so long titles are clipped in place instead\n  of pushing the other columns off-screen.\n- **Resize-aware** — widths are recomputed on load and whenever the terminal\n  is resized.\n\n**Full changelog:** https://github.com/m7sh/ytmusic-tui/compare/v1.2.0...v1.2.1"
-    },
-    {
-     "tag": "v1.2.0",
-     "title": "v1.2.0 — borderless chrome",
-     "at": "2026-09-17T09:02:14Z",
-     "pre": false,
-     "url": "https://github.com/m7sh/ame/releases/tag/v1.2.0",
-     "body": "## ytmusic-tui v1.2.0\n\nRemoves every box/line border for a cleaner, more modern look — separation now\ncomes from background tone and whitespace, the way cliamp does it.\n\n### Changed\n- **Top bar** — no bottom rule; it is a one-line panel band with a blank line\n  beneath it.\n- **Player bar** — no top rule; separated from the content by a blank line.\n- **Moods split** — the vertical divider is gone, replaced by a whitespace gutter.\n- **Search** — the rounded input box is now a full-width surface band that\n  highlights on focus.\n- **Help overlay** — borderless, on a lighter surface so it still stands out\n  over the dimmed screen.\n\ncl iamp's text dividers (`▸─ trending ──`) and the `━` seek bar are kept.\n\n**Full changelog:** https://github.com/m7sh/ytmusic-tui/compare/v1.1.0...v1.2.0"
-    },
-    {
-     "tag": "v1.1.0",
-     "title": "v1.1.0 — cliamp-inspired look + spectrum visualizer",
-     "at": "2026-09-17T08:56:22Z",
-     "pre": false,
-     "url": "https://github.com/m7sh/ame/releases/tag/v1.1.0",
-     "body": "## ytmusic-tui v1.1.0\n\nA visual pass inspired by [cliamp](https://github.com/bjarneo/cliamp), plus a\nreal-time audio spectrum visualizer.\n\n### Highlights\n- **Letterspaced wordmark** `Y T M U S I C` and bracketed state chips.\n- **Section dividers** in cliamp's style: `▸─ trending ── [2 songs] [1 chart] ──`.\n- **Block volume meter** `VOL ██████░░ 80%` and a `[Q3]` queue chip in the top bar.\n- **Spectrum visualizer** — [cava](https://github.com/karlstav/cava) taps the\n  PipeWire monitor and drives fractional-block bars (`▁▂▃▄▅▆▇█`) with a\n  green → yellow → red gradient. Hidden automatically when cava is missing.\n- **Key-pill help bar** (`Esc back  Space play/pause  …`).\n- **Status line**: `01:42 / 03:51  opus 160kbps  ▶ Playing` (`■ Stopped`,\n  `⏸ Paused`, `◌ Buffering`), and a `STREAMING` seek bar for unknown durations.\n\n### New bindings\n- `v` show / hide the spectrum visualizer\n- `h` show / hide the help bar\n\n### Also\n- Added the MIT `LICENSE` (Copyright © 2026 Mohammed Musharaf).\n- New `spectrum.py` module and `Spectrum` / `SectionHeader` / `HelpBar` widgets.\n\n### Requirements\n- Python 3.11+, `mpv` and `yt-dlp` on `PATH`\n- Optional: `cava` for the visualizer\n\n**Full changelog:** https://github.com/m7sh/ytmusic-tui/compare/v1.0.0...v1.1.0"
+     "url": "https://github.com/m7sh/ame/releases/tag/v1.0.1",
+     "body": "Hotfix release for Linux/Omarchy:\n\n- Hide custom minimize, maximize, and close buttons on Linux so tiling window managers handle window controls natively (kept on Windows; native traffic lights on macOS)\n- Collapse the reserved top header offsets in the Artist, Lyrics, and Up Next panels on Linux\n- Rewrite README with complete feature overview, Omarchy theme sync paths, build/update instructions, CLI usage, and GPL-3.0 attribution"
     },
     {
      "tag": "v1.0.0",
-     "title": "v1.0.0 — Minimal terminal-native redesign",
-     "at": "2026-09-17T08:35:41Z",
+     "title": "ame v1.0.0",
+     "at": "2027-01-01T09:06:20Z",
      "pre": false,
      "url": "https://github.com/m7sh/ame/releases/tag/v1.0.0",
-     "body": "## ytmusic-tui v1.0.0\n\nFirst tagged release. A ground-up redesign of the interface around a spare,\nterminal-native aesthetic.\n\n### Highlights\n- **One screen, no clutter** — sidebar, header badges and banners are gone.\n  Views switch from a single tab line or with `1`–`5`.\n- **Slim two-line player** — now-playing + time, then a full-width clickable\n  Unicode seek bar.\n- **Help on demand** — press `?` for the keybinding overlay instead of a\n  permanent cheat sheet.\n- **Live Omarchy theme sync** — the Omarchy palette is registered as a native\n  Textual theme with CSS variables, so switching your desktop theme restyles\n  the app instantly with no flicker and no stylesheet rewrites on disk.\n- **No emoji, no noisy toasts** — plain Unicode rules, block glyphs and\n  reverse-style selection.\n\n### New bindings\n- `A` queue every track in the current view\n- `P` play every track in the current view\n- `d` remove the highlighted track from the queue\n- `?` toggle the keybinding overlay\n\n### Fixes\n- `esc` in the search box now returns focus to the results instead of\n  re-focusing the input.\n\n### Requirements\n- Python 3.11+, `mpv` and `yt-dlp` on `PATH`\n- `pip install -r requirements.txt`\n\n**Full changelog:** https://github.com/m7sh/ytmusic-tui/commit/bd6d3aa"
+     "body": "## What's new in ame v1.0.0\n- First production release of ame (Electron + React 19 + Tailwind v4 + TypeScript, based on TeamBitChord/BitChord-PC under GPL-3.0).\n- Live Omarchy theme sync (follows `colors.toml` automatically).\n- Ambient playback effects engine (Auto / Embers / Motes / Snow / Stars) with reactive edge and player pill glows.\n- Full-bleed motion video banners on Artist and Album pages.\n- Fixed download failure tracking, retry UI, error reporting, and IPC guards.\n- Native Linux system tray context menu (Play/Pause, Previous, Next, Shuffle, Repeat, Mute, Open, Quit).\n- Brand-new `ame` app, tray, and launcher icons.\n- Performance optimizations across GPU blurs, ambient canvas sprites/30fps pacing, WebGL mesh resolution, and duplicate video decoders.\n- Complete `ame` UI rebrand and repository links pointing to `m7sh/ame`."
     }
    ],
    "commits": [
     {
-     "sha": "048598e",
-     "message": "fix: bump version to 5.0.0 and register native Linux tray context menu",
-     "at": "2026-12-28T12:01:56Z",
-     "url": "https://github.com/m7sh/ame/commit/048598efcf72fe10fe43c5e19b2217e672f4e080"
+     "sha": "daea4ce",
+     "message": "docs: update Support section and UPI QR code in README",
+     "at": "2027-01-01T17:19:09Z",
+     "url": "https://github.com/m7sh/ame/commit/daea4ceb9581d03612f0d197c0aea4b8ae77f49b"
     },
     {
-     "sha": "12da3e5",
-     "message": "feat: sync live Omarchy theme, finish ame rebrand, and fix download f…",
-     "at": "2026-12-28T11:56:51Z",
-     "url": "https://github.com/m7sh/ame/commit/12da3e5071aceb49901df432b88e2f5d68f27cc1"
+     "sha": "00d2249",
+     "message": "docs: add polished app screenshots to README",
+     "at": "2027-01-01T09:52:27Z",
+     "url": "https://github.com/m7sh/ame/commit/00d2249056765ca6dff1a17142662573169d0855"
     },
     {
-     "sha": "c115a00",
-     "message": "feat: replace ame with BitChord-PC Electron/React codebase (GPL-3.0)",
-     "at": "2026-12-28T11:32:01Z",
-     "url": "https://github.com/m7sh/ame/commit/c115a00a71d3e1d8247d6be49c89573d1deaca5f"
+     "sha": "56d9194",
+     "message": "fix: auto-update Linux source and deb installs in place (v1.0.2)",
+     "at": "2027-01-01T09:22:08Z",
+     "url": "https://github.com/m7sh/ame/commit/56d9194e5ff9790fcc33fc7821c508a2064fbe46"
     },
     {
-     "sha": "3d821fc",
-     "message": "feat(ui): port BitChord-PC Liquid Glass UI, floating pill, and full-s…",
-     "at": "2026-12-28T11:14:47Z",
-     "url": "https://github.com/m7sh/ame/commit/3d821fcff48499fe25d01e49c29deacc8924cecc"
+     "sha": "ce1e9eb",
+     "message": "fix: hide custom window controls on Linux and update README (v1.0.1)",
+     "at": "2027-01-01T09:14:01Z",
+     "url": "https://github.com/m7sh/ame/commit/ce1e9ebb8c1f3160fcd4a0ecca9172f7fbfa7537"
     },
     {
-     "sha": "e7b841b",
-     "message": "fix: resolve EOF self-deadlock freeze, offload UI disk I/O, and polis…",
-     "at": "2026-12-28T10:55:49Z",
-     "url": "https://github.com/m7sh/ame/commit/e7b841b58d3242c215eed3753ddef9c847aa0ccb"
+     "sha": "928a29d",
+     "message": "chore: finish ame rebrand/links and set production version to 1.0.0",
+     "at": "2027-01-01T09:06:03Z",
+     "url": "https://github.com/m7sh/ame/commit/928a29d9f314141420e57107571a7726c1943430"
     },
     {
-     "sha": "d0b258f",
-     "message": "feat: release v4.0.0 pure-Rust desktop app (eframe/egui) and playback…",
-     "at": "2026-12-28T10:32:11Z",
-     "url": "https://github.com/m7sh/ame/commit/d0b258f5a90e05812ab45a9f0d1fa99c4e6d41a4"
+     "sha": "4b0e25e",
+     "message": "ci: support master branch and optional secrets in desktop release wor…",
+     "at": "2027-01-01T09:01:01Z",
+     "url": "https://github.com/m7sh/ame/commit/4b0e25ed2bbcc5e22cdaeaeca0704ed5b583470e"
     },
     {
-     "sha": "fb8cdad",
-     "message": "fix(ui): probe terminal DA1/Kitty TGP for crisp Sixel album art under…",
-     "at": "2026-12-16T19:06:56Z",
-     "url": "https://github.com/m7sh/ame/commit/fb8cdadb85c56103f3465e65cf7909201431e7f5"
+     "sha": "1675c72",
+     "message": "perf: remove heavy GPU blurs, duplicate video decoder, and canvas churn",
+     "at": "2027-01-01T08:59:20Z",
+     "url": "https://github.com/m7sh/ame/commit/1675c72fbc1fb0f333998f4e33776f6900d27953"
     },
     {
-     "sha": "3e3ca58",
-     "message": "fix(player): decouple stream resolution from UI/audio loops on track end",
-     "at": "2026-12-16T15:27:48Z",
-     "url": "https://github.com/m7sh/ame/commit/3e3ca582cd074206d19d96f8cc9ce6c101daf9a9"
+     "sha": "4dcf02b",
+     "message": "feat: replace app, tray, and launcher icons with new ame branding",
+     "at": "2027-01-01T08:42:36Z",
+     "url": "https://github.com/m7sh/ame/commit/4dcf02b9914fa65ebfb89ec4d3e6a7dacc939f46"
     }
    ]
   },
@@ -2492,7 +2429,7 @@
   ],
   [
    "2027-01-01",
-   0
+   14
   ]
  ]
 }
