@@ -10,7 +10,7 @@ export const SEEN_KEY = 'm7sh-seen';
 /** Last time this visitor marked the ship log read. First visits count the last 30 hours as new. */
 export function lastSeen() {
   try {
-    const val = localStorage.getItem(SEEN_KEY) ?? localStorage.getItem('btso-seen');
+    const val = localStorage.getItem(SEEN_KEY);
     return Number(val) || Date.now() - 30 * 3600e3;
   } catch {
     return Date.now() - 30 * 3600e3;
@@ -21,7 +21,7 @@ export function countUp(el: HTMLElement, to = Number(el.dataset.count)) {
   if (reduced) { el.textContent = fmt(to); return; }
   const t0 = performance.now();
   const step = (t: number) => {
-    const k = Math.min(1, (t - t0) / 1400);
+    const k = Math.max(0, Math.min(1, (t - t0) / 1400));
     el.textContent = fmt(Math.round(to * (1 - Math.pow(1 - k, 4))));
     if (k < 1) requestAnimationFrame(step);
   };

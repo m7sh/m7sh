@@ -1,4 +1,4 @@
-/** Canonical site identity for Mohammed Musharaf (m7sh). */
+/** Canonical site identity for m7sh. */
 const envSite = (import.meta.env.SITE ?? 'https://m7sh.github.io/m7sh').replace(/\/$/, '');
 const envBase = (import.meta.env.BASE_URL ?? '/').replace(/\/$/, '');
 
@@ -6,7 +6,7 @@ export const BASE_PATH = envBase;
 export const SITE_URL = envBase && !envSite.endsWith(envBase) ? `${envSite}${envBase}` : envSite;
 export const SITE_NAME = 'm7sh';
 export const SITE_TAGLINE = 'Linux rice artisan, Wayland widgets & terminal tools.';
-export const FOUNDER = 'Mohammed Musharaf';
+export const FOUNDER = 'm7sh';
 export const GITHUB = 'm7sh';
 export const TWITTER = '@m7sh';
 export const EMAIL = 'mdmusharaf720@gmail.com';

@@ -8,104 +8,105 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const ame = projectById['ame'];
 const ws = projectById['mush-workspace'];
 ---
-<article class="tp rv">
-  <div class="tp-row" style={`--pc:${ame.accent}`}>
-    <div class="tp-copy">
-      <p class="eyebrow">Terminal Audio · Start Here</p>
-      <div class="tp-id">
-        <Icon project={ame} size="lg" />
-        <div>
-          <b>ame (雨)</b>
-          <div class="meta" style="margin-top:6px">
-            <Stars count={ame.stars} animate />
-            <Version project={ame} />
-          </div>
+<div class="idx-sheet">
+  <article class="idx-row rv" style={`--pc:${ame.accent}`}>
+    <div class="idx-num">01</div>
+    <div class="idx-copy">
+      <div class="idx-head">
+        <div class="tp-id">
+          <Icon project={ame} size="sm" />
+          <span class="idx-disc">Terminal Audio</span>
+        </div>
+        <div class="meta">
+          <Stars count={ame.stars} animate />
+          <Version project={ame} />
         </div>
       </div>
-      <h3>Music in the terminal, done right.</h3>
+      <h3>ame</h3>
       <p>{ame.tagline}</p>
       <ul class="checks">
-        <li>Guest mode: zero authentication, cookies, or API keys needed</li>
-        <li>Live Omarchy desktop theme synchronization without file rewrites</li>
-        <li>True terminal transparency with PipeWire audio spectrum visualizer</li>
-        <li>Personalized recommendations, live trending, and radio autoplay</li>
+        <li>Pure guest mode: zero auth, cookies, or API keys</li>
+        <li>Live Omarchy desktop theme sync with PipeWire CAVA visualizer</li>
+        <li>Recommendations, live trending, lyrics &amp; radio autoplay</li>
       </ul>
       <div class="tp-acts">
         {ame.install && <button type="button" class="copy" data-copy={ame.install}><span class="p">$</span><code>{ame.install}</code><span class="c">copy</span></button>}
         <a class="btn btn-primary" href={`https://github.com/${ame.repo}`} target="_blank" rel="noreferrer">GitHub ↗</a>
-        <a class="btn btn-ghost" href={`${base}/p/ame`}>Changelog</a>
+        <a class="btn btn-ghost" href={`${base}/p/ame`}>Notes</a>
       </div>
     </div>
-    <div class="tp-shot">
+    <div class="idx-stage">
       <div class="win">
-        <div class="bar"><i></i><i></i><i></i><span>ame@omarchy:~$ ame</span></div>
-        <div style="padding:28px 24px;background:var(--bg2);font-family:var(--mono);font-size:13px;line-height:1.7;color:var(--fg);border-radius:0 0 10px 10px;min-height:260px;display:flex;flex-direction:column;justify-content:space-between">
-          <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px">
-            <span style="color:var(--accent);font-weight:700">A M E &nbsp; Y T M U S I C</span>
-            <span style="color:var(--fg3)">[t] Trending &nbsp; [r] Recs &nbsp; [s] Search &nbsp; [q] Queue</span>
+        <div class="bar"><span>m7sh@omarchy:~$ ame --guest</span></div>
+        <div style="padding:22px 20px;background:var(--term);font-family:var(--mono);font-size:12.5px;line-height:1.7;color:var(--fg);min-height:220px;display:flex;flex-direction:column;justify-content:space-between">
+          <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:10px;gap:8px;flex-wrap:wrap">
+            <span style="color:var(--pci);font-weight:700">AME / YTMUSIC</span>
+            <span style="color:var(--fg3);font-size:11px">[t] trend · [r] recs · [s] search · [q] queue</span>
           </div>
-          <div style="margin:20px 0">
-            <div style="color:var(--accent);margin-bottom:8px">▸─ now playing ──────────────────────────────────────────</div>
-            <div style="display:flex;justify-content:space-between;color:var(--fg2)">
+          <div style="margin:18px 0">
+            <div style="color:var(--fg3);font-size:11px;margin-bottom:6px;letter-spacing:.08em;text-transform:uppercase">now playing</div>
+            <div style="display:flex;justify-content:space-between;gap:12px">
               <span>▶ Midnight City — M83</span>
               <span style="color:var(--accent2)">02:14 / 04:03</span>
             </div>
-            <div style="color:var(--accent);letter-spacing:1px;margin:6px 0">━━━━━━━━━━━━━━━━━━━━━━●━━━━━━━━━━━━━ 55%</div>
-            <div style="color:var(--fg3);font-size:11px">VOL ██████░░ 80% &nbsp;•&nbsp; PipeWire CAVA Visualizer: ▁▂▃▄▅▆▇█▆▅▃</div>
+            <div style="color:var(--pci);letter-spacing:1px;margin:8px 0">━━━━━━━━━━━━━━━━━●━━━━━━━━━━━ 55%</div>
+            <div style="color:var(--fg3);font-size:11px">VOL ██████░░ 80% · CAVA ▁▂▃▄▅▆▇█▆▅▃▂</div>
           </div>
           <div style="border-top:1px solid var(--line);padding-top:10px;display:flex;gap:12px;font-size:11px;color:var(--fg3);flex-wrap:wrap">
-            <span>Space: Pause</span>
-            <span>n: Next</span>
-            <span>f: Favourite</span>
-            <span>v: Visualizer</span>
-            <span>?: Cheatsheet</span>
+            <span>space pause</span>
+            <span>n next</span>
+            <span>f fav</span>
+            <span>v viz</span>
           </div>
         </div>
       </div>
     </div>
-  </div>
+  </article>
 
-  <div class="tp-row rev" style={`--pc:${ws.accent}`}>
-    <div class="tp-copy">
-      <p class="eyebrow" style="color:var(--accent2)"><span class="new-tag">Featured</span> Wayland Status Bar</p>
-      <div class="tp-id">
-        <Icon project={ws} size="lg" />
-        <div>
-          <b>mush.workspace</b>
-          <div class="meta" style="margin-top:6px">
-            <Stars count={ws.stars} animate />
-            <Version project={ws} />
-            <span class="tag">QML • Quickshell</span>
-          </div>
+  <article class="idx-row rv" style={`--pc:${ws.accent}`}>
+    <div class="idx-num">02</div>
+    <div class="idx-copy">
+      <div class="idx-head">
+        <div class="tp-id">
+          <Icon project={ws} size="sm" />
+          <span class="idx-disc">Wayland Status Bar</span>
+        </div>
+        <div class="meta">
+          <Stars count={ws.stars} animate />
+          <Version project={ws} />
+          <span>QML · Quickshell</span>
         </div>
       </div>
-      <h3>Dynamic Pill & Dots Indicator.</h3>
+      <h3>mush.workspace</h3>
       <p>{ws.tagline}</p>
       <ul class="checks">
-        <li>Ubuntu & GNOME-inspired pill indicator for active desktop spaces</li>
-        <li>Full multi-monitor synchronization with Hyprland Wayland IPC</li>
-        <li>Fluid cubic-bezier animation transitions with zero CPU waste</li>
-        <li>Optional auto-hide for empty workspaces</li>
+        <li>Dynamic pill-and-dots indicator for active Hyprland spaces</li>
+        <li>Multi-monitor Wayland IPC synchronization</li>
+        <li>Cubic-bezier motion with optional hide-empty mode</li>
       </ul>
       <div class="tp-acts">
         {ws.install && <button type="button" class="copy" data-copy={ws.install}><span class="p">$</span><code>{ws.install}</code><span class="c">copy</span></button>}
-        <a class="btn btn-primary" href={`https://github.com/${ws.repo}`} target="_blank" rel="noreferrer">Repository ↗</a>
+        <a class="btn btn-primary" href={`https://github.com/${ws.repo}`} target="_blank" rel="noreferrer">GitHub ↗</a>
         <a class="btn btn-ghost" href={`${base}/p/${ws.id}`}>Details</a>
       </div>
     </div>
-    <div class="tp-shot">
+    <div class="idx-stage">
       <div class="win">
-        <div class="bar"><i></i><i></i><i></i><span>mush.workspace.qml</span></div>
-        <div style="padding:48px 24px;background:var(--bg2);display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:0 0 10px 10px;min-height:260px;gap:24px">
-          <div style="background:var(--bg3);padding:10px 24px;border-radius:99px;border:1px solid var(--line);display:flex;align-items:center;gap:10px">
-            <span style="width:28px;height:12px;border-radius:6px;background:var(--accent)"></span>
-            <span style="width:12px;height:12px;border-radius:50%;background:color-mix(in oklab,var(--accent) 50%,transparent)"></span>
-            <span style="width:12px;height:12px;border-radius:50%;background:color-mix(in oklab,var(--accent) 30%,transparent)"></span>
-            <span style="width:12px;height:12px;border-radius:50%;background:var(--line)"></span>
+        <div class="bar"><span>mush.workspace.qml · bar rail</span></div>
+        <div style="padding:44px 20px;background:var(--term);display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:220px;gap:22px">
+          <div style="width:100%;max-width:380px;border:1px solid var(--line);background:var(--bg2);padding:10px 14px;display:flex;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--fg3)">
+            <span>⌘</span>
+            <div style="display:flex;align-items:center;gap:8px">
+              <span style="width:28px;height:10px;border-radius:99px;background:var(--pci)"></span>
+              <span style="width:10px;height:10px;border-radius:50%;background:color-mix(in oklab,var(--pci) 50%,transparent)"></span>
+              <span style="width:10px;height:10px;border-radius:50%;background:color-mix(in oklab,var(--pci) 28%,transparent)"></span>
+              <span style="width:10px;height:10px;border-radius:50%;background:var(--line)"></span>
+            </div>
+            <span>23:14</span>
           </div>
-          <span style="font-family:var(--mono);font-size:12px;color:var(--fg3)">Omarchy Status Bar Dynamic Pill Workspace View</span>
+          <span style="font-family:var(--mono);font-size:11px;color:var(--fg3);letter-spacing:.06em;text-transform:uppercase">Omarchy · Hyprland Workspace IPC</span>
         </div>
       </div>
     </div>
-  </div>
-</article>
+  </article>
+</div>

@@ -11,7 +11,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const digits = [...r.tag.replace(/^\D*?v?(?=\d)/, '')];
 let d = 0;
 ---
-<a class="shipcard glow" style={`--pc:${p.accent}`} href={`${base}/p/${p.id}`}>
+<a class="shipcard" style={`--pc:${p.accent}`} href={`${base}/p/${p.id}`}>
   <div class="top"><Icon project={p} size="sm" /><span class="nm">{p.name}</span><span class="ago">{index === 0 && <span class="live"></span>}<span data-ago={r.at}>{ago(r.at)}</span></span></div>
   <div class="big odo-wrap" aria-label={r.tag} style={`--n:${digits.length}`}>
     {digits.map((ch) => /\d/.test(ch)

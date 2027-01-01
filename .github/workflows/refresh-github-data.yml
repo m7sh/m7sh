@@ -57,7 +57,7 @@ jobs:
             echo "No changes."
             exit 0
           fi
-          git config user.name "Mohammed Musharaf"
+          git config user.name "m7sh"
           git config user.email "mdmusharaf720@gmail.com"
           git add src/data/github.json
           git commit -m "chore: refresh GitHub stars, releases, and activity data"

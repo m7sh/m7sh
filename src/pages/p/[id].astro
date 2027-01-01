@@ -136,7 +136,7 @@ const schema = [{
         <h2 class="eyebrow">More in {GROUPS[p.group]}</h2>
         <div class="proj-peers">
           {peers.map((item) => (
-            <a class="peer-card glow" style={`--pc:${item.accent}`} href={`${base}/p/${item.id}`}>
+            <a class="peer-card" style={`--pc:${item.accent}`} href={`${base}/p/${item.id}`}>
               <Icon project={item} size="sm" />
               <div>
                 <strong>{item.name}</strong>

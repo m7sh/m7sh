@@ -6,7 +6,7 @@ import { notesHtml, releases } from '../lib/ship';
 export function GET(context: APIContext) {
   return rss({
     title: 'm7sh.dev ship log',
-    description: "Every release across Mohammed Musharaf's projects and themes.",
+    description: "Every release across m7sh's projects and themes.",
     site: context.site ?? 'https://m7sh.github.io/m7sh',
     items: releases.slice(0, 100).map((r) => ({
       title: `${r.project.name} ${r.tag}`,

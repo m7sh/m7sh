@@ -1,7 +1,7 @@
 {
   "name": "m7sh.dev",
   "short_name": "m7sh",
-  "description": "Mohammed Musharaf (m7sh). Linux rice artisan, fluid Wayland widgets, declarative QML status-bar plugins, and minimal terminal tools.",
+  "description": "m7sh. Linux rice artisan, fluid Wayland widgets, declarative QML status-bar plugins, and minimal terminal tools.",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#100d14",

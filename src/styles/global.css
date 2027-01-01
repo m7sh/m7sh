@@ -62,10 +62,10 @@ html[data-theme='paper'] {
   /* layout */
   --shell: min(1080px, calc(100% - 48px));
   --text-shell: min(760px, calc(100% - 48px));
-  --radius-lg: 12px;
-  --radius: 10px;
-  --radius-sm: 8px;
-  --shadow: 0 24px 60px var(--shade);
+  --radius-lg: 2px;
+  --radius: 2px;
+  --radius-sm: 0px;
+  --shadow: none;
 }
 
 *,

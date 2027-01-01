@@ -38,7 +38,7 @@ if (dataEl) {
     const entry = paletteKeys.find((x) => x.id === activeThemeId) ?? paletteKeys[0];
     if (termMode === 'fetch') {
       termPre.textContent = [
-        'mush@omarchy',
+        'm7sh@omarchy',
         '------------',
         'OS      Omarchy Linux (Arch)',
         'WM      Hyprland (Wayland)',

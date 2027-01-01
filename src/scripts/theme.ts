@@ -24,6 +24,15 @@ function syncChrome() {
   if (name) name.textContent = cur;
   const bg = getComputedStyle(root).getPropertyValue('--bg').trim();
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', bg);
+  const cs = getComputedStyle(root);
+  document.querySelectorAll<HTMLElement>('[data-token-var]').forEach((el) => {
+    const v = el.dataset.tokenVar;
+    if (!v) return;
+    const val = cs.getPropertyValue(v).trim();
+    const code = el.querySelector('code');
+    if (code && val) code.textContent = val;
+    if (el.hasAttribute('data-copy') && val) el.dataset.copy = val;
+  });
   menu?.querySelectorAll<HTMLButtonElement>('[data-theme-pick]').forEach((item) => {
     const on = item.dataset.themePick === cur;
     item.classList.toggle('on', on);

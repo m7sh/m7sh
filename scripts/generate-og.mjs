@@ -56,8 +56,8 @@ function ambient(seed, keepOut = []) {
 const logo = (x, y) => {
   const on = [0, 4, 5, 7];
   let s = '';
-  for (let i = 0; i < 9; i++) s += `<rect x="${x + (i % 3) * 10}" y="${y + Math.floor(i / 3) * 10}" width="8" height="8" rx="1.5" fill="${C.accent}" opacity="${on.includes(i) ? 1 : 0.3}"/>`;
-  return s + text(x + 44, y + 25, 'm7sh', { size: 30, weight: 800, spacing: -0.5 }) + text(x + 116, y + 25, '.', { size: 30, weight: 800, fill: C.accent }) + text(x + 134, y + 25, 'dev', { size: 30, weight: 800, spacing: -0.5 });
+  for (let i = 0; i < 9; i++) s += `<rect x="${x + (i % 3) * 10}" y="${y + Math.floor(i / 3) * 10}" width="8" height="8" fill="${C.accent}" opacity="${on.includes(i) ? 1 : 0.25}"/>`;
+  return s + text(x + 42, y + 25, 'm', { size: 28, weight: 800 }) + text(x + 60, y + 25, '7', { size: 28, weight: 800, fill: C.accent }) + text(x + 78, y + 25, 'sh', { size: 28, weight: 800 });
 };
 
 const frame = (body, seed, keepOut) =>
@@ -84,7 +84,7 @@ const relDays = new Set(projects.flatMap((p) => repoOf(p).releaseDates.map((d) =
   const q = (k) => counts[Math.floor(counts.length * k)] || 1;
   const lvl = (c) => (c === 0 ? 0 : c <= q(0.25) ? 1 : c <= q(0.5) ? 2 : c <= q(0.8) ? 3 : 4);
   const fills = [C.bg3, mix(C.accent, C.bg3, 0.3), mix(C.accent, C.bg3, 0.52), mix(C.accent, C.bg3, 0.76), C.accent];
-  const weeks = 17, pitch = 26, size = 21, gx = 680, gy = 150;
+  const weeks = 17, pitch = 26, size = 21, gx = 680, gy = 214;
   const recent = days.slice(-weeks * 7);
   const firstDow = new Date(`${recent[0][0]}T12:00:00Z`).getUTCDay();
   let grid = '';
@@ -93,16 +93,29 @@ const relDays = new Set(projects.flatMap((p) => repoOf(p).releaseDates.map((d) =
     grid += `<rect x="${x}" y="${y}" width="${size}" height="${size}" rx="4" fill="${fills[lvl(c)]}"/>`;
     if (relDays.has(d)) grid += `<rect x="${x + 7}" y="${y + 7}" width="7" height="7" fill="${C.accent2}"/>`;
   });
-  const headline = ['Fluid Wayland tools', '& Linux rice artisan'];
+  const swatches = ['#100d14', '#c084fc', '#f472b6', '#a6da95', '#e0a04a', '#8bd5ca', '#ede7f6'];
+  const swatchRow = swatches.map((col, i) => {
+    const sx = 70 + i * 116;
+    return `<rect x="${sx}" y="556" width="14" height="14" fill="${col}" stroke="${C.line}"/>` +
+      text(sx + 22, 568, col, { size: 13, fill: C.fg3 });
+  }).join('');
   const body =
-    logo(70, 60) +
-    text(70, 250, 'Mohammed Musharaf (m7sh)', { size: 30, weight: 700, fill: C.fg2 }) +
-    lines(70, 318, headline, 50, 1.14, { weight: 800, spacing: -1.5 }) +
-    text(70, 318 + 2 * 57, 'Omarchy Linux', { size: 50, weight: 800, fill: C.accent, spacing: -1.5 }) + text(70 + 13 * 30 - 12, 318 + 2 * 57, '.', { size: 50, weight: 800 }) +
-    text(70, 520, `${projects.length} projects · ${fmt(stars)} stars · ${releases30} releases in 30 days`, { size: 22, fill: C.fg3 }) +
+    `<rect x="0" y="0" width="${W}" height="${H}" fill="${C.bg}"/>` +
+    `<path d="M40 40H1160V590H40Z" fill="none" stroke="${C.line}" stroke-width="1"/>` +
+    `<path d="M40 112H1160M40 532H1160" stroke="${C.line}" stroke-width="1"/>` +
+    logo(70, 62) +
+    text(1130, 82, 'LINUX RICE ARTISAN / DEVELOPER', { size: 16, weight: 700, fill: C.fg3, anchor: 'end', spacing: 1.2 }) +
+    text(68, 390, 'm', { size: 186, weight: 800, fill: C.fg, spacing: -8 }) +
+    text(184, 390, '7', { size: 186, weight: 800, fill: C.accent, spacing: -8 }) +
+    text(286, 390, 'sh', { size: 186, weight: 800, fill: C.fg, spacing: -8 }) +
+    text(72, 466, 'omarchy / hyprland / quickshell  ·  qml · rust · python · typescript', { size: 18, fill: C.fg2 }) +
+    text(72, 502, `${projects.length} works · ${fmt(stars)} stars · ${releases30} ${releases30 === 1 ? 'release' : 'releases'} in 30d`, { size: 17, fill: C.fg3 }) +
     grid +
-    text(gx, gy + 7 * pitch + 32, 'every square is a day of GitHub activity', { size: 15, fill: C.fg3 });
-  const svg = frame(body, 11, [[40, 40, 660, 560], [gx - 30, gy - 30, gx + weeks * pitch + 30, gy + 7 * pitch + 50]]);
+    text(gx, gy + 7 * pitch + 32, 'recent activity matrix', { size: 14, fill: C.fg3 }) +
+    swatchRow +
+    text(1110, 568, 'm7sh.github.io/m7sh', { size: 15, weight: 700, fill: C.fg2, anchor: 'end' }) +
+    `<path d="M1120 568L1130 558M1122 558H1130V566" fill="none" stroke="${C.accent}" stroke-width="1.8"/>`;
+  const svg = frame(body, 11, [[0, 0, W, H]]);
   render(svg, 'public/og/home.png');
   render(svg, 'public/og-image.png');
 }

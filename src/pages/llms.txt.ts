@@ -10,7 +10,7 @@ export function GET({ site }: APIContext) {
       .map((p) => `- [${p.name}](${p.site ?? `https://github.com/${p.repo}`}): ${p.tagline}${p.version ? ` Latest release ${p.version}.` : ''} Source: https://github.com/${p.repo}`)
       .join('\n');
   const body = `# m7sh.dev
-> Mohammed Musharaf (m7sh / mush) is a Linux rice artisan, Wayland widget developer, and creator of ame, mush.workspace, and aesthetic Omarchy themes.
+> m7sh is a Linux rice artisan, Wayland widget developer, and creator of ame, mush.workspace, and aesthetic Omarchy themes.
 
 ## ${GROUPS.omarchy}
 ${section('omarchy')}
@@ -35,7 +35,7 @@ ${section('apps')}
 - One page per project with changelog and interactive demos: ${base}/p/<project>, e.g. ${base}/p/ame, ${base}/p/mush-workspace, ${base}/p/valorant-themes
 
 ## About
-- Mohammed Musharaf, Electronics & Communication Engineering (VTU). Linux daily driver (Omarchy + Hyprland).
+- m7sh. Linux daily driver (Omarchy + Hyprland).
 - GitHub: https://github.com/m7sh
 - Email: mdmusharaf720@gmail.com
 `;

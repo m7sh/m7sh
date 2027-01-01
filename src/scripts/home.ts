@@ -33,7 +33,7 @@ if (heroEl && dataEl) {
   };
   // What the courier says when clicked, one line per click.
   const say = (n: number) => [
-    `hey, thanks for stopping by. i carry mush's github activity here as it happens.${latest ? ` last delivery: ${latest.a.text}, ${ago(latest.at)}.` : ''}`,
+    `hey, thanks for stopping by. i carry m7sh's github activity here as it happens.${latest ? ` last delivery: ${latest.a.text}, ${ago(latest.at)}.` : ''}`,
     `press T to flip through themes. there are ${THEMES.length} custom palettes.`,
     'click the grid. it has a few words for you.',
     `${data.releases30} releases in the last 30 days. rice artisan at work.`,
@@ -193,7 +193,7 @@ if (term && termIn && dataEl) {
   };
   const commands: Record<string, (args: string[]) => string | void> = {
     help: () => 'whoami  fastfetch  plugins  themes  ls  info <app>  install <app>  open <app>  theme [name]  stars  ship  omarchy  rice  setup  contact  clear',
-    whoami: () => 'Mohammed Musharaf (m7sh / mush). Linux rice artisan, Wayland widget engineer & creator of ame.',
+    whoami: () => 'm7sh — Linux rice artisan, Wayland widget engineer & creator of ame.',
     fastfetch: fastfetchText,
     neofetch: fastfetchText,
     plugins: () => apps.filter((a) => a.group === 'omarchy').map((a) => a.id).join('  '),

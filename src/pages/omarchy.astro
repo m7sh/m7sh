@@ -18,7 +18,7 @@ const totalStars = omarchy.reduce((n, p) => n + p.stars, 0);
 const monthReleases = releases.filter((r) => (r.project.group === 'omarchy' || r.project.group === 'themes' || r.project.group === 'rice') && within(r.at, 30)).length;
 const omGroups: Group[] = ['omarchy', 'themes', 'rice'];
 ---
-<Base title="Omarchy ecosystem | m7sh.dev" description="Status bar widgets, Quickshell plugins and aesthetic desktop themes crafted for Omarchy Linux and Hyprland by Mohammed Musharaf." path="/omarchy" image={ogImage('/og/omarchy.png')} imageAlt="Omarchy widgets and themes by Mohammed Musharaf">
+<Base title="Omarchy ecosystem | m7sh.dev" description="Status bar widgets, Quickshell plugins and aesthetic desktop themes crafted for Omarchy Linux and Hyprland by m7sh." path="/omarchy" image={ogImage('/og/omarchy.png')} imageAlt="Omarchy widgets and themes by m7sh">
   <section class="page-head">
     <div class="px-band" id="pxBand" aria-hidden="true"></div>
     <div class="wrap" style="position:relative">
@@ -40,7 +40,7 @@ const omGroups: Group[] = ['omarchy', 'themes', 'rice'];
   </section>
 
   <div class="wrap">
-    <article class="lead glow rv" style={`--pc:${lead.accent}`}>
+    <article class="lead" style={`--pc:${lead.accent}`}>
       <div class="fshot">
         <div class="win">
           <div class="bar"><i></i><i></i><i></i><span>mush.workspace.qml</span></div>
@@ -69,12 +69,12 @@ const omGroups: Group[] = ['omarchy', 'themes', 'rice'];
     </article>
 
     <section class="blk" style="padding-top:56px">
-      <div class="blk-head rv"><div><h2>Plugins, Widgets & Themes</h2><p>Sorted by stars. Open any card for details, preview themes live, or copy the install command.</p></div></div>
+      <div class="blk-head"><div><h2>Plugins, Widgets & Themes</h2><p>Sorted by stars. Open any card for details, preview themes live, or copy the install command.</p></div></div>
       <div class="pgrid" id="omGrid">
         {list.map((p) => {
           const liveTheme = LIVE_THEME_MAP[p.id];
           return (
-            <article class="pcard glow rv" style={`--pc:${p.accent}`} data-om-group={p.group}>
+            <article class="pcard" style={`--pc:${p.accent}`} data-om-group={p.group}>
               <a class="thumb" href={`${base}/p/${p.id}`} aria-label={`${p.name} details`}>
                 {p.shot ? <img src={assetUrl(p.shot)} alt={`${p.name} preview`} loading="lazy" /> : <PixelThumb project={p} />}
               </a>
